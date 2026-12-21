@@ -1,0 +1,32 @@
+case,tab,claim,setting,command,expected,actual,status,screenshot
+default,1,The tab shows the folder when idle and the command while one runs,none,,..-shop/frontend-app,..-shop/frontend-app,PASS,img/default.png
+default,2,The tab shows the folder when idle and the command while one runs,none,tail -f app.log,tail,tail,PASS,img/default.png
+disable,1,DISABLE_AUTO_TITLE leaves the title alone,none,,..-shop/frontend-app,..-shop/frontend-app,PASS,img/disable.png
+disable,2,DISABLE_AUTO_TITLE leaves the title alone,ZSH_TAB_TITLE_DISABLE_AUTO_TITLE=true,,zsh,zsh,PASS,img/disable.png
+only-folder,1,ONLY_FOLDER shows the last folder,none,,..-shop/frontend-app,..-shop/frontend-app,PASS,img/only-folder.png
+only-folder,2,ONLY_FOLDER shows the last folder,ZSH_TAB_TITLE_ONLY_FOLDER=true,,frontend-app,frontend-app,PASS,img/only-folder.png
+truncate,1,IDLE_CWD_TRUNCATE_LENGTH sets the title length,none,,..-shop/frontend-app,..-shop/frontend-app,PASS,img/truncate.png
+truncate,2,IDLE_CWD_TRUNCATE_LENGTH sets the title length,ZSH_TAB_TITLE_IDLE_CWD_TRUNCATE_LENGTH=40,,~/projects/web-shop/frontend-app,~/projects/web-shop/frontend-app,PASS,img/truncate.png
+concat,1,CONCAT_FOLDER_PROCESS puts the folder before the command,none,tail -f app.log,tail,tail,PASS,img/concat.png
+concat,2,CONCAT_FOLDER_PROCESS puts the folder before the command,ZSH_TAB_TITLE_CONCAT_FOLDER_PROCESS=true,tail -f app.log,frontend-app:tail,frontend-app:tail,PASS,img/concat.png
+full-command,1,ENABLE_FULL_COMMAND shows the arguments,none,tail -f app.log,tail,tail,PASS,img/full-command.png
+full-command,2,ENABLE_FULL_COMMAND shows the arguments,ZSH_TAB_TITLE_ENABLE_FULL_COMMAND=true,tail -f app.log,tail -f app.log,tail -f app.log,PASS,img/full-command.png
+prefix,1,PREFIX replaces the default user@host prefix of the window title,none,,demo@mypc: ~/projects/web-shop/frontend-app,demo@mypc: ~/projects/web-shop/frontend-app,PASS,img/prefix.png
+prefix,2,PREFIX replaces the default user@host prefix of the window title,ZSH_TAB_TITLE_PREFIX='%n@%m - ',,demo@mypc - ~/projects/web-shop/frontend-app,demo@mypc - ~/projects/web-shop/frontend-app,PASS,img/prefix.png
+no-prefix,1,DEFAULT_DISABLE_PREFIX removes the prefix,none,,demo@mypc: ~/projects/web-shop/frontend-app,demo@mypc: ~/projects/web-shop/frontend-app,PASS,img/no-prefix.png
+no-prefix,2,DEFAULT_DISABLE_PREFIX removes the prefix,ZSH_TAB_TITLE_DEFAULT_DISABLE_PREFIX=true,,~/projects/web-shop/frontend-app,~/projects/web-shop/frontend-app,PASS,img/no-prefix.png
+suffix,1,SUFFIX is added after the folder in the window title,none,,demo@mypc: ~/projects/web-shop/frontend-app,demo@mypc: ~/projects/web-shop/frontend-app,PASS,img/suffix.png
+suffix,2,SUFFIX is added after the folder in the window title,ZSH_TAB_TITLE_SUFFIX='- %n',,demo@mypc: ~/projects/web-shop/frontend-app - demo,demo@mypc: ~/projects/web-shop/frontend-app - demo,PASS,img/suffix.png
+additional-terms,1,ADDITIONAL_TERMS turns the plugin on for another TERM,none,,zsh,zsh,PASS,img/additional-terms.png
+additional-terms,2,ADDITIONAL_TERMS turns the plugin on for another TERM,ZSH_TAB_TITLE_ADDITIONAL_TERMS='alacritty|foot',,demo@mypc: ~/projects/web-shop/frontend-app,demo@mypc: ~/projects/web-shop/frontend-app,PASS,img/additional-terms.png
+tmux,1,tmux windows get the title when allow-rename is on,tmux set -w allow-rename off,,zsh,zsh,PASS,img/tmux.png
+tmux,2,tmux windows get the title when allow-rename is on,none,,..-shop/frontend-app,..-shop/frontend-app,PASS,img/tmux.png
+screen,1,GNU Screen windows get the title,plugin not loaded,,zsh,zsh,PASS,img/screen.png
+screen,2,GNU Screen windows get the title,none,,..-shop/frontend-app,..-shop/frontend-app,PASS,img/screen.png
+zellij,1,Zellij tabs get the title,plugin not loaded,,Tab #1,Tab #1,PASS,img/zellij.png
+zellij,2,Zellij tabs get the title,none,,..-shop/frontend-app,..-shop/frontend-app,PASS,img/zellij.png
+install,1,Every documented plugin manager loads the plugin from GitHub,source ~/.zinit/zinit.zsh; zinit light th3r-dev/zsh-tab-title,,~/via-zinit,~/via-zinit,PASS,img/install.png
+install,2,Every documented plugin manager loads the plugin from GitHub,source ~/.zpm/zpm.zsh; zpm load th3r-dev/zsh-tab-title,,~/via-zpm,~/via-zpm,PASS,img/install.png
+install,3,Every documented plugin manager loads the plugin from GitHub,source ~/.antigen-src/antigen.zsh; antigen bundle th3r-dev/zsh-tab-title; antigen apply,,~/via-antigen,~/via-antigen,PASS,img/install.png
+install,4,Every documented plugin manager loads the plugin from GitHub,source ~/.zgen/zgen.zsh; zgen load th3r-dev/zsh-tab-title,,~/via-zgen,~/via-zgen,PASS,img/install.png
+install,5,Every documented plugin manager loads the plugin from GitHub,export ZSH=~/.oh-my-zsh; [[ -d $ZSH/custom/plugins/zsh-tab-title ]] || git clone -q https://github.com/th3r-dev/zsh-tab-title $ZSH/custom/plugins/zsh-tab-title; plugins=(zsh-tab-title); zstyle ':omz:update' mode disabled; source $ZSH/oh-my-zsh.sh,,~/via-oh-my-zsh/app,~/via-oh-my-zsh/app,PASS,img/install.png
