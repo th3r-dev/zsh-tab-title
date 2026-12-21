@@ -19,6 +19,8 @@ suffix,1,SUFFIX is added after the folder in the window title,none,,demo@mypc: ~
 suffix,2,SUFFIX is added after the folder in the window title,ZSH_TAB_TITLE_SUFFIX='- %n',,demo@mypc: ~/projects/web-shop/frontend-app - demo,demo@mypc: ~/projects/web-shop/frontend-app - demo,PASS,img/suffix.png
 additional-terms,1,ADDITIONAL_TERMS turns the plugin on for another TERM,none,,zsh,zsh,PASS,img/additional-terms.png
 additional-terms,2,ADDITIONAL_TERMS turns the plugin on for another TERM,ZSH_TAB_TITLE_ADDITIONAL_TERMS='alacritty|foot',,demo@mypc: ~/projects/web-shop/frontend-app,demo@mypc: ~/projects/web-shop/frontend-app,PASS,img/additional-terms.png
+percent-folder,1,A percent sign in the folder name is shown as it is,ZSH_TAB_TITLE_ONLY_FOLDER=true,,100%done,100%done,PASS,img/percent-folder.png
+percent-folder,2,A percent sign in the folder name is shown as it is,ZSH_TAB_TITLE_CONCAT_FOLDER_PROCESS=true,tail -f app.log,100%done:tail,100%done:tail,PASS,img/percent-folder.png
 tmux,1,tmux windows get the title when allow-rename is on,tmux set -w allow-rename off,,zsh,zsh,PASS,img/tmux.png
 tmux,2,tmux windows get the title when allow-rename is on,none,,..-shop/frontend-app,..-shop/frontend-app,PASS,img/tmux.png
 screen,1,GNU Screen windows get the title,plugin not loaded,,zsh,zsh,PASS,img/screen.png

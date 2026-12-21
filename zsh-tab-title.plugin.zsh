@@ -65,7 +65,7 @@ function setTerminalTitleInIdle {
   fi
 
   if [[ "${ZSH_TAB_TITLE_ONLY_FOLDER:-}" == true ]]; then
-    ZSH_THEME_TERM_TAB_TITLE_IDLE=${PWD##*/}
+    ZSH_THEME_TERM_TAB_TITLE_IDLE=${${PWD##*/}//\%/%%}
   else
     # default 20 char left truncated CWD
     ZSH_THEME_TERM_TAB_TITLE_IDLE="%${ZSH_TAB_TITLE_IDLE_CWD_TRUNCATE_LENGTH:-20}<..<%~%<<" 
@@ -109,7 +109,8 @@ function omz_termsupport_preexec {
   fi
 
   if [[ "$ZSH_TAB_TITLE_CONCAT_FOLDER_PROCESS" == true ]]; then
-    title "${PWD##*/}:%100>...>$LINE%<<" "${PWD##*/}:${CMD}"
+    local folder=${${PWD##*/}//\%/%%}
+    title "${folder}:%100>...>$LINE%<<" "${folder}:${CMD}"
   else
     title "%100>...>$LINE%<<" "$CMD"
   fi  

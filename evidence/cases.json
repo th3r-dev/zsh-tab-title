@@ -29,6 +29,9 @@
   {"id": "additional-terms", "claim": "ADDITIONAL_TERMS turns the plugin on for another TERM", "tabs": [
     {"rc": [], "term": "foot", "expect": "zsh"},
     {"rc": ["ZSH_TAB_TITLE_ADDITIONAL_TERMS='alacritty|foot'"], "term": "foot", "expect": "demo@mypc: ~/projects/web-shop/frontend-app"}]},
+  {"id": "percent-folder", "claim": "A percent sign in the folder name is shown as it is", "tabs": [
+    {"cwd": "sale/100%done", "rc": ["ZSH_TAB_TITLE_ONLY_FOLDER=true"], "expect": "100%done"},
+    {"cwd": "sale/100%done", "rc": ["ZSH_TAB_TITLE_CONCAT_FOLDER_PROCESS=true"], "run": "tail -f app.log", "expect": "100%done:tail"}]},
   {"id": "tmux", "claim": "tmux windows get the title when allow-rename is on", "host": "tmux", "tabs": [
     {"rc": ["tmux set -w allow-rename off"], "expect": "zsh"},
     {"rc": [], "expect": "..-shop/frontend-app"}]},
