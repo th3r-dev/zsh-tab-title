@@ -1,0 +1,24 @@
+FROM docker.io/library/debian:trixie-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates curl fonts-dejavu-core gawk git imagemagick kitty \
+    libgl1-mesa-dri ncurses-term procps python3 screen tmux xauth xvfb zsh \
+  && rm -rf /var/lib/apt/lists/*
+RUN set -eu; \
+  case "$(uname -m)" in \
+    aarch64) sum=5371af1eae34a22da0fdc0a2d4c4bff648e3e75345adb341f14d93d678487c5c ;; \
+    x86_64) sum=1633211357c236053b51d1ae6415c23f7ff71aaae8e087315e499ceca1b17fa4 ;; \
+  esac; \
+  curl -fsSLo /tmp/zellij.tar.gz "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-$(uname -m)-unknown-linux-musl.tar.gz"; \
+  echo "$sum  /tmp/zellij.tar.gz" | sha256sum -c -; \
+  tar -xzf /tmp/zellij.tar.gz -C /usr/local/bin zellij; \
+  rm /tmp/zellij.tar.gz
+RUN useradd -m -s /usr/bin/zsh demo
+USER demo
+ENV LANG=C.UTF-8 LIBGL_ALWAYS_SOFTWARE=1 USER=demo
+WORKDIR /home/demo
+RUN git clone -q --depth 1 https://github.com/zdharma-continuum/zinit .zinit \
+  && git clone -q --depth 1 https://github.com/zpm-zsh/zpm .zpm \
+  && git clone -q --depth 1 https://github.com/ohmyzsh/ohmyzsh .oh-my-zsh \
+  && git clone -q --depth 1 https://github.com/zsh-users/antigen .antigen-src \
+  && git clone -q --depth 1 https://github.com/tarjoilija/zgen .zgen
+ENTRYPOINT ["python3", "/repo/evidence/run.py"]

@@ -1,0 +1,47 @@
+[
+  {"id": "default", "claim": "The tab shows the folder when idle and the command while one runs", "tabs": [
+    {"rc": [], "expect": "..-shop/frontend-app"},
+    {"rc": [], "run": "tail -f app.log", "expect": "tail"}]},
+  {"id": "disable", "claim": "DISABLE_AUTO_TITLE leaves the title alone", "tabs": [
+    {"rc": [], "expect": "..-shop/frontend-app"},
+    {"rc": ["ZSH_TAB_TITLE_DISABLE_AUTO_TITLE=true"], "expect": "zsh"}]},
+  {"id": "only-folder", "claim": "ONLY_FOLDER shows the last folder", "tabs": [
+    {"rc": [], "expect": "..-shop/frontend-app"},
+    {"rc": ["ZSH_TAB_TITLE_ONLY_FOLDER=true"], "expect": "frontend-app"}]},
+  {"id": "truncate", "claim": "IDLE_CWD_TRUNCATE_LENGTH sets the title length", "tabs": [
+    {"rc": [], "expect": "..-shop/frontend-app"},
+    {"rc": ["ZSH_TAB_TITLE_IDLE_CWD_TRUNCATE_LENGTH=40"], "expect": "~/projects/web-shop/frontend-app"}]},
+  {"id": "concat", "claim": "CONCAT_FOLDER_PROCESS puts the folder before the command", "tabs": [
+    {"rc": [], "run": "tail -f app.log", "expect": "tail"},
+    {"rc": ["ZSH_TAB_TITLE_CONCAT_FOLDER_PROCESS=true"], "run": "tail -f app.log", "expect": "frontend-app:tail"}]},
+  {"id": "full-command", "claim": "ENABLE_FULL_COMMAND shows the arguments", "tabs": [
+    {"rc": [], "run": "tail -f app.log", "expect": "tail"},
+    {"rc": ["ZSH_TAB_TITLE_ENABLE_FULL_COMMAND=true"], "run": "tail -f app.log", "expect": "tail -f app.log"}]},
+  {"id": "prefix", "claim": "PREFIX replaces the default user@host prefix of the window title", "tabs": [
+    {"rc": [], "term": "xterm-256color", "expect": "demo@mypc: ~/projects/web-shop/frontend-app"},
+    {"rc": ["ZSH_TAB_TITLE_PREFIX='%n@%m - '"], "term": "xterm-256color", "expect": "demo@mypc - ~/projects/web-shop/frontend-app"}]},
+  {"id": "no-prefix", "claim": "DEFAULT_DISABLE_PREFIX removes the prefix", "tabs": [
+    {"rc": [], "term": "xterm-256color", "expect": "demo@mypc: ~/projects/web-shop/frontend-app"},
+    {"rc": ["ZSH_TAB_TITLE_DEFAULT_DISABLE_PREFIX=true"], "term": "xterm-256color", "expect": "~/projects/web-shop/frontend-app"}]},
+  {"id": "suffix", "claim": "SUFFIX is added after the folder in the window title", "tabs": [
+    {"rc": [], "term": "xterm-256color", "expect": "demo@mypc: ~/projects/web-shop/frontend-app"},
+    {"rc": ["ZSH_TAB_TITLE_SUFFIX='- %n'"], "term": "xterm-256color", "expect": "demo@mypc: ~/projects/web-shop/frontend-app - demo"}]},
+  {"id": "additional-terms", "claim": "ADDITIONAL_TERMS turns the plugin on for another TERM", "tabs": [
+    {"rc": [], "term": "foot", "expect": "zsh"},
+    {"rc": ["ZSH_TAB_TITLE_ADDITIONAL_TERMS='alacritty|foot'"], "term": "foot", "expect": "demo@mypc: ~/projects/web-shop/frontend-app"}]},
+  {"id": "tmux", "claim": "tmux windows get the title when allow-rename is on", "host": "tmux", "tabs": [
+    {"rc": ["tmux set -w allow-rename off"], "expect": "zsh"},
+    {"rc": [], "expect": "..-shop/frontend-app"}]},
+  {"id": "screen", "claim": "GNU Screen windows get the title", "host": "screen", "tabs": [
+    {"rc": [], "plugin": false, "expect": "zsh"},
+    {"rc": [], "expect": "..-shop/frontend-app"}]},
+  {"id": "zellij", "claim": "Zellij tabs get the title", "host": "zellij", "tabs": [
+    {"rc": [], "plugin": false, "expect": "Tab #1"},
+    {"rc": [], "expect": "..-shop/frontend-app"}]},
+  {"id": "install", "claim": "Every documented plugin manager loads the plugin from GitHub", "tabs": [
+    {"cwd": "via-zinit", "plugin": false, "rc": ["source ~/.zinit/zinit.zsh", "zinit light th3r-dev/zsh-tab-title"], "expect": "~/via-zinit"},
+    {"cwd": "via-zpm", "plugin": false, "rc": ["source ~/.zpm/zpm.zsh", "zpm load th3r-dev/zsh-tab-title"], "expect": "~/via-zpm"},
+    {"cwd": "via-antigen", "plugin": false, "rc": ["source ~/.antigen-src/antigen.zsh", "antigen bundle th3r-dev/zsh-tab-title", "antigen apply"], "expect": "~/via-antigen"},
+    {"cwd": "via-zgen", "plugin": false, "rc": ["source ~/.zgen/zgen.zsh", "zgen load th3r-dev/zsh-tab-title"], "expect": "~/via-zgen"},
+    {"cwd": "via-oh-my-zsh/app", "plugin": false, "rc": ["export ZSH=~/.oh-my-zsh", "[[ -d $ZSH/custom/plugins/zsh-tab-title ]] || git clone -q https://github.com/th3r-dev/zsh-tab-title $ZSH/custom/plugins/zsh-tab-title", "plugins=(zsh-tab-title)", "zstyle ':omz:update' mode disabled", "source $ZSH/oh-my-zsh.sh"], "expect": "~/via-oh-my-zsh/app"}]}
+]
